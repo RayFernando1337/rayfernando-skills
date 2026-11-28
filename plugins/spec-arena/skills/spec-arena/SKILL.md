@@ -61,7 +61,7 @@ For each element, place it in one bucket:
 
 - **Keep**: a run went wrong without it, or it is itself a check. A check that never fired stays: the run did not test it.
 - **Turn into a check**: it mattered, but only as prose, and one arm slipped.
-- **Cut**: no run used it, runs matched without it, or it only repeats a rule a check already enforces.
+- **Cut**: no run used it, runs matched without it, or it only repeats a rule a check already enforces. Keep wins: never cut a line whose absence made a run go wrong.
 - **Fix**: workers reported it as a contradiction.
 
 Cutting removes prose, never a check. Where a check already enforces a rule, the line that repeats it can go and the check stays. The unit that builds the checks is the exception: its brief still has to name every rule, because there the line is the check.
