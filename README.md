@@ -12,10 +12,11 @@ A collection of installable **Skill files** for AI coding agents, built to play 
 | **[running-bug-review-board](#running-bug-review-board-real-user-qa)** · QA | Point an AI agent at your *live* app; it QAs like a real user, files P0/P1/P2 bug reports, and returns a **YES/NO** ship verdict plus a shareable HTML report. Runs its parallel pass as a wave when `waves` is installed. | `/plugin install running-bug-review-board@rayfernando-skills` |
 | **[bootstrap-ios](#bootstrap-ios-load-the-ios-agent-stack)** · iOS/macOS | One entry point for Swift, SwiftUI, SwiftData/Core Data, Swift Testing, Xcode build/test/simulator, XcodeBuildMCP, and curated community iOS skills. | `/plugin install bootstrap-ios@rayfernando-skills` |
 | **[swiftui-animation-match](#swiftui-animation-match-interaction-to-animation-matching)** · iOS UX | Match a UI/UX interaction need ("saving should feel satisfying") to a proven SwiftUI animation pattern from curated open-source catalogs — or to the system affordance that makes custom motion unnecessary. Extensible: each new animation repo becomes one more catalog. | `/plugin install swiftui-animation-match@rayfernando-skills` |
+| **[spec-arena](#spec-arena-weigh-a-spec-or-a-model-by-running-it)** · Evaluation | Settle a spec, architecture or model-release argument by evidence: build the same small units under each option with fresh-context workers, measure, then have two labs review the returns blind. | `/plugin install spec-arena@rayfernando-skills` |
 
 Each skill installs into Claude Code, Cursor, Codex, and ~50 other agents; full per-agent steps are in the sections below.
 
-**Jump to:** [waves](#waves-wave-engineering-for-agent-teams) · [running-bug-review-board (QA)](#running-bug-review-board-real-user-qa) · [bootstrap-ios](#bootstrap-ios-load-the-ios-agent-stack) · [swiftui-animation-match](#swiftui-animation-match-interaction-to-animation-matching) · [Repo structure](#repo-structure) · [Contributing](#contributing)
+**Jump to:** [waves](#waves-wave-engineering-for-agent-teams) · [running-bug-review-board (QA)](#running-bug-review-board-real-user-qa) · [bootstrap-ios](#bootstrap-ios-load-the-ios-agent-stack) · [swiftui-animation-match](#swiftui-animation-match-interaction-to-animation-matching) · [spec-arena](#spec-arena-weigh-a-spec-or-a-model-by-running-it) · [Repo structure](#repo-structure) · [Contributing](#contributing)
 
 ## How the skills play together
 
@@ -427,6 +428,42 @@ npx skills add https://github.com/RayFernando1337/rayfernando-skills/tree/main/p
 
 ---
 
+## spec-arena: weigh a spec or a model by running it
+
+> **`spec-arena`** settles an argument about a spec, an architecture or a new model release by building the same small units under each option and judging what comes back, blind.
+
+Reading a spec tells you what it says. A run from an empty machine tells you what a worker does with it. The skill sets up two arms that differ in one thing (a full spec against a lean cut, model X against model Y), gives each worker a fresh context and the same time box, and measures what a lead actually pays for: onboarding cost, guesses, gates rerun by the lead, drift a gate missed, code size and cost. Two reviewers from different model labs then score the returns without knowing who wrote what. The decision rule is one line: a spec element earns its place only as a failing check or as a line the worker's brief names.
+
+It pairs with `waves`: an arena's workers and its two blind reviewers are a bounded wave, and the verdict is the verify step.
+
+### Example prompts
+
+```text
+Our handoff spec is 60 pages. Find out which parts builders actually need before we ship it to the team.
+
+A new coding model shipped today. Should our builder agents move to it?
+
+Two architectures for the sync engine are on the table. Run both on three real units and tell me which holds up.
+```
+
+### Install spec-arena
+
+**Claude Code:** `/plugin install spec-arena@rayfernando-skills`
+
+**Cursor / cross-vendor:**
+
+```bash
+npx skills add https://github.com/RayFernando1337/rayfernando-skills/tree/main/plugins/spec-arena/skills/spec-arena -a cursor
+```
+
+### What's inside
+
+- [`SKILL.md`](plugins/spec-arena/skills/spec-arena/SKILL.md): when to run an arena, fair arms, the measures, the blind review, the decision rule and the verdict.
+- [`references/rubric.md`](plugins/spec-arena/skills/spec-arena/references/rubric.md): the six-item rubric, the reviewer brief and the report template.
+- [`evals/evals.json`](plugins/spec-arena/skills/spec-arena/evals/evals.json): three plan-level behavior evals.
+
+---
+
 ## Repo structure
 
 ```
@@ -491,6 +528,14 @@ rayfernando-skills/
 │   │           ├── references/           # workflow, skill map, XcodeBuildMCP, sources
 │   │           └── scripts/
 │   │               └── bootstrap-ios-skills.sh
+│   ├── spec-arena/                               # spec, architecture and model A/B with blind review
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json
+│   │   └── skills/
+│   │       └── spec-arena/
+│   │           ├── SKILL.md
+│   │           ├── references/           # rubric, reviewer brief, report template
+│   │           └── evals/                # evals.json
 │   └── swiftui-animation-match/                  # interaction-to-animation matcher
 │       ├── .claude-plugin/
 │       │   └── plugin.json

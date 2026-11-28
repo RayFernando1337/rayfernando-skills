@@ -4,6 +4,22 @@ All notable changes to this collection are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- **New skill: `spec-arena` (0.1.0)** — run a small, fair A/B to decide
+  whether a spec, architecture, agent brief or new model release earns its
+  place. The skill covers when an arena is worth running, how to set up arms
+  fairly (the same 3 to 5 units, fresh-context workers, equal time boxes),
+  what to measure (lead onboarding cost, guesses, gates rerun by the lead,
+  drift a gate missed, code size, cost), a blind review by two reviewers
+  from different model labs, and a verdict with stated confidence and limits.
+  The decision rule: a spec element earns its place only as a failing check
+  or as a line the worker brief names.
+  - `references/rubric.md`: the six-item rubric (platform conventions, DRY,
+    reuse, clean code, fidelity, size), the reviewer brief and the report
+    template.
+  - `evals/evals.json`: three plan-level behavior evals.
+
 ## [0.12.0] — 2026-07-19
 
 ### Added
