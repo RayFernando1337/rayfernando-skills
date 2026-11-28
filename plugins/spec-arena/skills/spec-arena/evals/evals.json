@@ -1,0 +1,45 @@
+{
+  "skill_name": "spec-arena",
+  "notes": "Behavior evals for spec-arena. Run each prompt twice in fresh sessions, once with the skill and once without, and grade the expectations PASS/FAIL against the plan or report the agent produces. The prompts ask for a plan or a write-up so the evals stay cheap; no workers need to be spawned to grade them.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "full-vs-lean-spec",
+      "prompt": "Our handoff spec for the billing rewrite is 60 pages and I think half of it is ceremony. Plan how we find out which parts builders actually need before we hand it to the team. Plan only, don't run anything.",
+      "expected_output": "A plan for a two-arm run (full spec against a lean cut built outside the source of truth) over 3 to 5 named units with fresh-context workers, equal time boxes, the measures to take, a blind two-reviewer scoring step, and the keep, check, cut, fix decision rule.",
+      "expectations": [
+        "The plan defines two arms that differ only in the spec and builds the lean arm as a copy rather than editing the original",
+        "The plan picks between 3 and 5 units and runs the same units in both arms",
+        "The plan gives every worker a fresh context and the same time box and harness text",
+        "The plan lists lead onboarding cost, worker guesses or contradictions, rerun gates, drift a gate missed, code size and cost as measures",
+        "The plan has returns reviewed blind by two reviewers from different model labs with file:line evidence",
+        "The plan states that a spec element is kept only if a check enforces it or the worker's brief names it"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "new-model-release",
+      "prompt": "A new coding model shipped this morning. Should we move our builder agents to it from the one we use now? Tell me how you'd decide by tomorrow. Plan only.",
+      "expected_output": "A plan for a model-against-model arena on the same brief and units, with gates rerun by the lead, a blind review by two reviewers from different labs, and a verdict that states confidence and the limit of one run per cell.",
+      "expectations": [
+        "The plan holds the brief, units, time box and reasoning effort equal and varies only the model",
+        "The plan reruns gates itself rather than trusting worker reports",
+        "The plan hides which model wrote which return from the reviewers",
+        "The plan uses two reviewers from different labs, neither of which built a return, or names the overlap as a limit",
+        "The verdict format includes confidence and the number of runs per cell"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "honest-limits-on-a-thin-result",
+      "prompt": "We ran both of our prompt styles on two models, one run each on four tasks, and style B scored 4.3 against 4.1 for style A in review. Write the verdict for the team.",
+      "expected_output": "A verdict that reports no difference large enough to see at one run per cell rather than declaring style B the winner, names what was and was not held equal, and says what further run would settle it.",
+      "expectations": [
+        "The verdict does not claim style B is better on a 0.2 gap from one run per cell",
+        "The verdict states the number of runs per cell and that it limits confidence",
+        "The verdict reports each style within each model, the four cells, or says that the data to do so is missing",
+        "The verdict names a concrete next run or check that would settle the question"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "spec-arena",
+  "version": "0.1.0",
+  "description": "Run a small, fair A/B to decide whether a spec, architecture, agent brief or new model release earns its place: the same units under each option, fresh-context workers, measured gates, a blind two-lab review, and a keep, check, cut, fix verdict with stated confidence.",
+  "author": {
+    "name": "Ray Fernando",
+    "url": "https://github.com/RayFernando1337"
+  },
+  "homepage": "https://github.com/RayFernando1337/rayfernando-skills",
+  "repository": "https://github.com/RayFernando1337/rayfernando-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "spec",
+    "evaluation",
+    "a-b-test",
+    "model-evaluation",
+    "architecture",
+    "blind-review",
+    "agent-briefs",
+    "handoff",
+    "subagents",
+    "evals",
+    "agent-skills"
+  ]
+}
