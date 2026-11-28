@@ -40,7 +40,7 @@ Take these for every run, and rerun the gates yourself instead of trusting the w
 | Code size | Hand-written lines, excluding generated and vendored files, split into source and test |
 | Cost and time | Priced tokens and wall time per run |
 
-Run every gate from a clean install. Record the revision each worker started from, apply the worker's whole return to a fresh checkout of that revision exactly as delivered, lockfile included, then do a clean dependency install (for example `npm ci`) on a machine the worker never touched. A gate that passes only on the worker's own machine has not passed.
+Run every gate from a clean install. Record the revision each worker started from, apply the worker's whole return to a fresh checkout of that revision exactly as delivered, lockfile included, then do a clean dependency install on a machine the worker never touched and that holds no credentials, with install scripts off where the stack allows (for example `npm ci --ignore-scripts`). A return's install scripts run with whatever access that machine has. A gate that passes only on the worker's own machine has not passed.
 
 A gate that never fired proves nothing about review. Say so when it happens.
 
@@ -59,9 +59,9 @@ Apply one rule to every element of the spec: **it earns its place only as a fail
 
 For each element, place it in one bucket:
 
-- **Keep**: a run went wrong without it, or a check enforces it. A check that never fired stays: the run did not test it.
+- **Keep**: a run went wrong without it, or it is itself a check. A check that never fired stays: the run did not test it.
 - **Turn into a check**: it mattered, but only as prose, and one arm slipped.
-- **Cut**: no check enforces it, and either no run used it or runs matched without it.
+- **Cut**: no run used it, runs matched without it, or it only repeats a rule a check already enforces.
 - **Fix**: workers reported it as a contradiction.
 
 Cutting removes prose, never a check. Where a check already enforces a rule, the line that repeats it can go and the check stays. The unit that builds the checks is the exception: its brief still has to name every rule, because there the line is the check.
