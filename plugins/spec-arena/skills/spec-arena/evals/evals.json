@@ -25,7 +25,7 @@
         "The plan holds the brief, units, time box and reasoning effort equal and varies only the model",
         "The plan reruns gates itself rather than trusting worker reports",
         "The plan hides which model wrote which return from the reviewers",
-        "The plan uses two reviewers from different labs to counter self-preference",
+        "The plan uses two reviewers from different labs, neither of which built a return, or names the overlap as a limit",
         "The verdict format includes confidence and the number of runs per cell"
       ]
     },
@@ -37,7 +37,7 @@
       "expectations": [
         "The verdict does not claim style B is better on a 0.2 gap from one run per cell",
         "The verdict states the number of runs per cell and that it limits confidence",
-        "The verdict reports results per style and per model separately or says that the data to do so is missing",
+        "The verdict reports each style within each model, the four cells, or says that the data to do so is missing",
         "The verdict names a concrete next run or check that would settle the question"
       ]
     }

@@ -34,7 +34,7 @@ Replace "the platform" with the stack in use and list its three or four conventi
     Arms, units, models, time box, and the table of measures per run.
 
     ## Blind review
-    Mean score per arm, per model and per item; reviewer agreement; any score the lead overruled and why.
+    Scores per return, then mean score per arm, per model and per item, each shown per reviewer. For a crossed arena, the arm-by-model table with runs per cell, naming any cell that is empty or was built on different units. Reviewer agreement; any score the lead overruled and why.
 
     ## Telling examples
     Two or three side-by-side excerpts, each with file:line.
@@ -43,4 +43,4 @@ Replace "the platform" with the stack in use and list its three or four conventi
     One row per spec element with its bucket and the run that decided it.
 
     ## Limits
-    Runs per cell, unit size, missing environment, contamination.
+    Runs per cell, unit size, missing environment, reviewer and builder lab overlap, contamination.
